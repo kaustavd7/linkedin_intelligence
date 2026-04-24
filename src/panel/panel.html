@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #f4f4f8;
+      --surface:   #ffffff;
+      --border:    #e8e8ee;
+      --text:      #1a1a2e;
+      --text-2:    #64647a;
+      --text-3:    #9e9eb0;
+      --accent:    #6366f1;
+      --accent-soft: #eef2ff;
+      --green:     #10b981;
+      --green-bg:  #ecfdf5;
+      --amber:     #f59e0b;
+      --amber-bg:  #fffbeb;
+      --purple:    #8b5cf6;
+      --purple-bg: #f5f3ff;
+      --red:       #ef4444;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body, #root { height: 100%; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d1d1db; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a1a1b0; }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.15); }
+      50%      { box-shadow: 0 0 0 6px rgba(99,102,241,0); }
+    }
+
+    /* Filter chip hover/active via classes */
+    .chip { transition: all 0.2s ease; }
+    .chip:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .chip:active { transform: translateY(0); }
+
+    /* Card hover */
+    .post-card {
+      transition: all 0.2s ease;
+      animation: fadeIn 0.3s ease both;
+    }
+    .post-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(99,102,241,0.08);
+      transform: translateY(-1px);
+    }
+
+    /* Find in feed button */
+    .feed-btn {
+      transition: all 0.15s ease;
+    }
+    .feed-btn:hover {
+      background: var(--accent-soft) !important;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./index.tsx"></script>
+</body>
+</html>

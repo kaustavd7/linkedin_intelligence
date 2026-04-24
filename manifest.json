@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Intelligence",
+  "version": "0.1.0",
+  "description": "AI-powered signal layer for your LinkedIn feed",
+
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab",
+    "tabs",
+    "clipboardRead"
+  ],
+
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*"
+  ],
+
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/feed/*", "https://www.linkedin.com/*"],
+      "js": ["src/content/index.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "side_panel": {
+    "default_path": "src/panel/panel.html"
+  },
+
+  "action": {
+    "default_title": "LinkedIn Intelligence",
+    "default_icon": {
+      "16": "public/icon16.png",
+      "48": "public/icon48.png",
+      "128": "public/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "public/icon16.png",
+    "48": "public/icon48.png",
+    "128": "public/icon128.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["src/panel/panel.html"],
+      "matches": ["https://www.linkedin.com/*"]
+    }
+  ]
+}

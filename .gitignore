@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+
+# Local API key — never commit
+src/shared/config.ts
+
+# Internal dev notes
+CLAUDE.md
